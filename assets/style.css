@@ -1,0 +1,182 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #faf5ea;
+    color: #22262e;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.panel-sambutan {
+    min-height: calc(100vh - 68px);
+    display: flex;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.hero-card {
+    background-color: #22262e;
+    color: #faf5ea;
+    border-radius: 14px;
+    border-bottom: 5px solid #c88218;
+    padding: 48px 36px;
+    box-shadow: 0 10px 28px rgba(34, 38, 46, 0.14);
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: #5c4d7d;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.panel-langkah {
+    background-color: #2c313b;
+    border: 1px solid #3c424f;
+    border-radius: 10px;
+    padding: 16px;
+    height: 100%;
+}
+
+.panel-laporan {
+    min-height: 100vh;
+    padding: 56px 0;
+    border-top: 1px solid #e6d9be;
+    background-color: #f6efe0;
+}
+
+.navbar-utama {
+    background-color: #22262e;
+    border-bottom: 3px solid #d49024;
+}
+
+.navbar-utama .navbar-brand {
+    color: #f4be5e;
+}
+
+.navbar-utama .nav-link.active {
+    color: #f4be5e;
+    font-weight: 600;
+}
+
+.card-hangat {
+    background-color: #ffffff;
+    border: 1px solid #eadec6;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(45, 36, 18, 0.05);
+}
+
+.card-hangat .card-header {
+    background-color: #fffdf8;
+    border-bottom: 1px solid #eadec6;
+}
+
+.btn-utama {
+    background-color: #c88218;
+    border-color: #c88218;
+    color: #ffffff;
+}
+
+.btn-utama:hover,
+.btn-utama:focus {
+    background-color: #aa6c10;
+    border-color: #aa6c10;
+    color: #ffffff;
+}
+
+.btn-gelap {
+    background-color: #22262e;
+    border-color: #22262e;
+    color: #ffffff;
+}
+
+.btn-gelap:hover,
+.btn-gelap:focus {
+    background-color: #353b47;
+    border-color: #353b47;
+    color: #ffffff;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 410px;
+    background-color: #ffffff;
+    border: 1px solid #eadec6;
+    border-top: 4px solid #c88218;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 6px 22px rgba(45, 36, 18, 0.08);
+}
+
+.tabel-hangat thead {
+    background-color: #f4ebd8;
+    color: #22262e;
+}
+
+.stat-card {
+    border-left: 4px solid #c88218;
+}
+
+.stat-card.stat-proses {
+    border-left-color: #5c4d7d;
+}
+
+.stat-card.stat-selesai {
+    border-left-color: #2e7d4f;
+}
+
+.stat-card.stat-gelap {
+    border-left-color: #22262e;
+}
+
+.badge-role {
+    background-color: #5c4d7d;
+    color: #ffffff;
+}
+
+.badge-kategori {
+    background-color: #f4ebd8;
+    color: #5a4219;
+    border: 1px solid #e2cfab;
+}
+
+.badge-menunggu {
+    background-color: #f5b942;
+    color: #22262e;
+}
+
+.badge-diproses {
+    background-color: #5c4d7d;
+    color: #ffffff;
+}
+
+.badge-selesai {
+    background-color: #2e7d4f;
+    color: #ffffff;
+}
+
+.badge-ditolak {
+    background-color: #b83b3b;
+    color: #ffffff;
+}
+
+.kotak-tanggapan {
+    background-color: #fcf8ef;
+    border: 1px solid #eadec6;
+    border-left: 4px solid #5c4d7d;
+    border-radius: 8px;
+    padding: 12px 14px;
+}

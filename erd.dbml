@@ -1,0 +1,62 @@
+Table users {
+  id int [pk]
+  nama varchar
+  username varchar [unique, note: 'username login, harus unik']
+  password varchar [note: 'disimpan dengan password_hash()']
+  role varchar [note: 'admin atau user']
+  dibuat_pada timestamp
+  Note: 'Akun admin departemen dan mahasiswa pelapor'
+}
+
+Table kategori {
+  id int [pk]
+  nama_kategori varchar [unique]
+  keterangan varchar
+  Note: 'Kategori pelaporan di Departemen Teknik Informatika ITS'
+}
+
+Table pengaduan {
+  id int [pk]
+  kode_tiket varchar [unique]
+  user_id int [ref: > users.id]
+  kategori_id int [ref: > kategori.id]
+  judul varchar
+  isi text
+  lokasi varchar
+  status varchar [note: 'Menunggu, Diproses, Selesai, Ditolak']
+  dibuat_pada timestamp
+  diperbarui_pada timestamp
+  Note: 'Data pengaduan dan aspirasi yang masuk'
+}
+
+Table tanggapan {
+  id int [pk]
+  pengaduan_id int [ref: > pengaduan.id]
+  admin_id int [ref: > users.id]
+  isi_tanggapan text
+  status_setelah varchar [note: 'Menunggu, Diproses, Selesai, Ditolak']
+  dibuat_pada timestamp
+  Note: 'Riwayat tanggapan tindak lanjut dari admin'
+}
+
+Records users (id, nama, username, password, role, dibuat_pada) {
+  1, 'Admin Departemen TI', 'admin', '$2y$12$P.nl29ZhjvESt.wvP4dfduahYfLttMX4jgoA7NlciIqjm11rQ073a', 'admin', '2026-12-16 08:00:00'
+  2, 'Budi Santoso', 'budi', '$2y$12$A8jEh45NsPY7Zji8KuvA1.glemGFTwu8fODEWd0YpTBDQlJSPFBbi', 'user', '2026-12-16 08:05:00'
+}
+
+Records kategori (id, nama_kategori, keterangan) {
+  1, 'Laboratorium & Perangkat', 'Komputer lab, jaringan Wi-Fi, proyektor, dan perangkat praktikum'
+  2, 'Ruang Kelas & Gedung', 'AC ruang kelas IF, kursi, papan tulis, listrik, dan fasilitas gedung'
+  3, 'Akademik & Perkuliahan', 'Jadwal kuliah, FRS/KRS, praktikum, tugas akhir, dan nilai'
+  4, 'Layanan Administrasi', 'Pelayanan TU departemen, surat-menyurat, dan kemahasiswaan'
+  5, 'Lingkungan & Kebersihan', 'Area parkir, toilet, musholla, kebersihan, dan ketertiban gedung'
+}
+
+Records pengaduan (id, kode_tiket, user_id, kategori_id, judul, isi, lokasi, status, dibuat_pada, diperbarui_pada) {
+  1, 'ADU-2026-0001', 2, 1, 'PC Meja 7 Lab NCC Tidak Mau Booting', 'Saat praktikum pemrograman web tadi pagi, PC di meja 7 hanya menyala sebentar lalu mati lagi.', 'Lab NCC Lantai 3', 'Diproses', '2026-12-16 08:15:00', '2026-12-16 08:30:00'
+  2, 'ADU-2026-0002', 2, 2, 'AC Ruang IF-105 Kurang Dingin', 'AC di ruang IF-105 hanya mengeluarkan angin dan terasa panas saat kelas siang penuh.', 'Ruang IF-105 Lantai 1', 'Menunggu', '2026-12-16 08:25:00', '2026-12-16 08:25:00'
+}
+
+Records tanggapan (id, pengaduan_id, admin_id, isi_tanggapan, status_setelah, dibuat_pada) {
+  1, 1, 1, 'Laporan sudah diterima, asisten lab dan teknisi dijadwalkan mengecek perangkat hari ini.', 'Diproses', '2026-12-16 08:30:00'
+}
